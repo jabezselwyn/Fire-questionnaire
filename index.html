@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIRE Readiness Assessment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0a2463 0%, #1e5f8c 50%, #3b8dd1 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #e5e7eb;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #f97316 0%, #fb923c 100%);
+            transition: width 0.3s ease;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .icon-container {
+            display: inline-block;
+            padding: 15px;
+            background: #f97316;
+            border-radius: 50%;
+            margin-bottom: 20px;
+        }
+
+        .icon {
+            width: 40px;
+            height: 40px;
+            color: white;
+        }
+
+        .category {
+            color: #f97316;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 28px;
+            color: #1f2937;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .question-number {
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        input[type="number"],
+        input[type="text"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            border: 2px solid #d1d5db;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            transition: border-color 0.3s;
+            font-family: 'Arial', sans-serif;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #f97316;
+        }
+
+        textarea {
+            resize: none;
+            min-height: 120px;
+        }
+
+        .slider-container {
+            margin-bottom: 30px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 12px;
+            border-radius: 6px;
+            background: #e5e7eb;
+            outline: none;
+            margin-bottom: 20px;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #f97316;
+            cursor: pointer;
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #f97316;
+            cursor: pointer;
+            border: none;
+        }
+
+        .slider-value {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 700;
+            color: #f97316;
+            margin-bottom: 15px;
+        }
+
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-prev {
+            background: #e5e7eb;
+            color: #6b7280;
+        }
+
+        .btn-prev:hover:not(:disabled) {
+            background: #d1d5db;
+        }
+
+        .btn-prev:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-next {
+            flex: 1;
+            background: linear-gradient(90deg, #f97316 0%, #fb923c 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(249, 115, 22, 0.4);
+        }
+
+        .btn-next:hover {
+            background: linear-gradient(90deg, #ea580c 0%, #f97316 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(249, 115, 22, 0.5);
+        }
+
+        .results-container {
+            text-align: center;
+        }
+
+        .results-icon {
+            display: inline-block;
+            padding: 20px;
+            background: #f97316;
+            border-radius: 50%;
+            margin-bottom: 20px;
+        }
+
+        .results-title {
+            font-size: 36px;
+            color: #1f2937;
+            margin-bottom: 10px;
+        }
+
+        .results-subtitle {
+            color: #6b7280;
+            margin-bottom: 40px;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+        }
+
+        .result-card h3 {
+            font-size: 24px;
+            color: #1e3a8a;
+            margin-bottom: 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .stat-box {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: 700;
+            color: #2563eb;
+        }
+
+        .stat-value.green {
+            color: #16a34a;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .badge-excellent {
+            background: #16a34a;
+        }
+
+        .badge-very-good {
+            background: #2563eb;
+        }
+
+        .badge-good {
+            background: #eab308;
+        }
+
+        .badge-challenging {
+            background: #dc2626;
+        }
+
+        .insights-list {
+            text-align: left;
+            margin-top: 15px;
+        }
+
+        .insight-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 15px;
+            font-size: 16px;
+            color: #374151;
+        }
+
+        .insight-icon {
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+        }
+
+        .next-steps-list {
+            text-align: left;
+            margin-top: 15px;
+        }
+
+        .next-step {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            color: #166534;
+            font-size: 16px;
+        }
+
+        .motivation-box {
+            background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .motivation-box h3 {
+            color: #9f1239;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .motivation-text {
+            color: #374151;
+            font-style: italic;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .btn-restart {
+            width: 100%;
+            background: linear-gradient(90deg, #2563eb 0%, #3b82f6 100%);
+            color: white;
+            padding: 20px;
+            margin-top: 30px;
+            font-size: 18px;
+        }
+
+        .btn-restart:hover {
+            background: linear-gradient(90deg, #1e40af 0%, #2563eb 100%);
+        }
+
+        @media (max-width: 640px) {
+            .content {
+                padding: 25px;
+            }
+
+            h2 {
+                font-size: 22px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+        <div class="content" id="mainContent"></div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                id: 'age',
+                category: 'Demographics',
+                question: 'What is your current age?',
+                type: 'number',
+                placeholder: 'Enter your age',
+                icon: '📅'
+            },
+            {
+                id: 'targetAge',
+                category: 'Goals',
+                question: 'At what age would you like to achieve financial independence?',
+                type: 'number',
+                placeholder: 'Target age',
+                icon: '🎯'
+            },
+            {
+                id: 'income',
+                category: 'Financial',
+                question: 'What is your annual household income?',
+                type: 'select',
+                icon: '💰',
+                options: [
+                    'Under ₹3,00,000',
+                    '₹3,00,000 - ₹6,00,000',
+                    '₹6,00,000 - ₹10,00,000',
+                    '₹10,00,000 - ₹15,00,000',
+                    '₹15,00,000 - ₹25,00,000',
+                    '₹25,00,000 - ₹50,00,000',
+                    'Over ₹50,00,000'
+                ]
+            },
+            {
+                id: 'savings',
+                category: 'Financial',
+                question: 'What percentage of your income do you currently save/invest?',
+                type: 'slider',
+                icon: '💰',
+                min: 0,
+                max: 80,
+                step: 5,
+                unit: '%'
+            },
+            {
+                id: 'netWorth',
+                category: 'Financial',
+                question: 'What is your current estimated net worth?',
+                type: 'select',
+                icon: '📈',
+                options: [
+                    'Negative (in debt)',
+                    '₹0 - ₹5,00,000',
+                    '₹5,00,000 - ₹20,00,000',
+                    '₹20,00,000 - ₹50,00,000',
+                    '₹50,00,000 - ₹1,00,00,000',
+                    '₹1,00,00,000 - ₹2,50,00,000',
+                    'Over ₹2,50,00,000'
+                ]
+            },
+            {
+                id: 'expenses',
+                category: 'Lifestyle',
+                question: 'What are your estimated annual expenses in retirement?',
+                type: 'select',
+                icon: '❤️',
+                options: [
+                    'Under ₹3,00,000',
+                    '₹3,00,000 - ₹6,00,000',
+                    '₹6,00,000 - ₹10,00,000',
+                    '₹10,00,000 - ₹15,00,000',
+                    '₹15,00,000 - ₹20,00,000',
+                    'Over ₹20,00,000'
+                ]
+            },
+            {
+                id: 'strategy',
+                category: 'Approach',
+                question: 'Which FIRE strategy appeals to you most?',
+                type: 'select',
+                icon: '💼',
+                options: [
+                    'Lean FIRE - Minimal expenses, frugal lifestyle',
+                    'Regular FIRE - Moderate lifestyle, balanced approach',
+                    'Fat FIRE - Comfortable lifestyle, higher savings needed',
+                    'Barista FIRE - Part-time work + investments',
+                    'Coast FIRE - Let investments grow, work for expenses only'
+                ]
+            },
+            {
+                id: 'investments',
+                category: 'Investment',
+                question: 'What is your primary investment approach?',
+                type: 'select',
+                icon: '📈',
+                options: [
+                    'Index funds / Passive investing',
+                    'Individual stocks',
+                    'Real estate',
+                    'Business ownership',
+                    'Mix of multiple strategies',
+                    'Just getting started'
+                ]
+            },
+            {
+                id: 'riskTolerance',
+                category: 'Risk',
+                question: 'How would you describe your risk tolerance?',
+                type: 'slider',
+                icon: '📈',
+                min: 1,
+                max: 10,
+                step: 1,
+                unit: '/10',
+                labels: { min: 'Conservative', max: 'Aggressive' }
+            },
+            {
+                id: 'motivation',
+                category: 'Mindset',
+                question: 'What is your primary motivation for pursuing FIRE?',
+                type: 'textarea',
+                icon: '❤️',
+                placeholder: 'Share your "why" for pursuing financial independence...'
+            }
+        ];
+
+        let currentStep = 0;
+        let answers = {};
+        let showResults = false;
+
+        function updateProgress() {
+            const progress = ((currentStep + 1) / questions.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function renderQuestion() {
+            const question = questions[currentStep];
+            let inputHTML = '';
+
+            if (question.type === 'number') {
+                inputHTML = `<input type="number" id="answer" value="${answers[question.id] || ''}" placeholder="${question.placeholder}">`;
+            } else if (question.type === 'select') {
+                inputHTML = `<select id="answer">
+                    <option value="">Select an option...</option>
+                    ${question.options.map(opt => `<option value="${opt}" ${answers[question.id] === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+                </select>`;
+            } else if (question.type === 'slider') {
+                const value = answers[question.id] || question.min;
+                inputHTML = `
+                    <div class="slider-container">
+                        <input type="range" id="answer" min="${question.min}" max="${question.max}" step="${question.step}" value="${value}">
+                        <div class="slider-value" id="sliderValue">${value}${question.unit}</div>
+                        ${question.labels ? `
+                            <div class="slider-labels">
+                                <span>${question.labels.min}</span>
+                                <span>${question.labels.max}</span>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            } else if (question.type === 'textarea') {
+                inputHTML = `<textarea id="answer" placeholder="${question.placeholder}">${answers[question.id] || ''}</textarea>`;
+            }
+
+            document.getElementById('mainContent').innerHTML = `
+                <div style="text-align: center;">
+                    <div class="icon-container">
+                        <div class="icon" style="font-size: 40px;">${question.icon}</div>
+                    </div>
+                    <p class="category">${question.category}</p>
+                    <h2>${question.question}</h2>
+                    <p class="question-number">Question ${currentStep + 1} of ${questions.length}</p>
+                </div>
+                ${inputHTML}
+                <div class="buttons">
+                    <button class="btn-prev" onclick="prevStep()" ${currentStep === 0 ? 'disabled' : ''}>
+                        ← Previous
+                    </button>
+                    <button class="btn-next" onclick="nextStep()">
+                        ${currentStep === questions.length - 1 ? 'See Results' : 'Next'} →
+                    </button>
+                </div>
+            `;
+
+            if (question.type === 'slider') {
+                document.getElementById('answer').addEventListener('input', function() {
+                    document.getElementById('sliderValue').textContent = this.value + question.unit;
+                });
+            }
+
+            updateProgress();
+        }
+
+        function nextStep() {
+            const question = questions[currentStep];
+            const answerElement = document.getElementById('answer');
+            answers[question.id] = answerElement.value;
+
+            if (currentStep < questions.length - 1) {
+                currentStep++;
+                renderQuestion();
+            } else {
+                showResults = true;
+                renderResults();
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 0) {
+                currentStep--;
+                renderQuestion();
+            }
+        }
+
+        function calculateResults() {
+            const age = parseInt(answers.age) || 30;
+            const targetAge = parseInt(answers.targetAge) || 50;
+            const yearsToFIRE = Math.max(0, targetAge - age);
+            const savingsRate = parseInt(answers.savings) || 20;
+            
+            let feasibility = 'Good';
+            if (savingsRate >= 50) feasibility = 'Excellent';
+            else if (savingsRate >= 30) feasibility = 'Very Good';
+            else if (savingsRate < 15) feasibility = 'Challenging';
+
+            return { yearsToFIRE, savingsRate, feasibility };
+        }
+
+        function renderResults() {
+            const results = calculateResults();
+            const badgeClass = 
+                results.feasibility === 'Excellent' ? 'badge-excellent' :
+                results.feasibility === 'Very Good' ? 'badge-very-good' :
+                results.feasibility === 'Good' ? 'badge-good' : 'badge-challenging';
+
+            let insights = [];
+            if (results.savingsRate >= 50) {
+                insights.push({ icon: '✓', text: 'Excellent savings rate! You\'re on track for early retirement.', color: 'green' });
+            }
+            if (results.savingsRate < 30 && results.savingsRate >= 15) {
+                insights.push({ icon: '!', text: 'Consider increasing your savings rate to accelerate your FIRE journey.', color: 'orange' });
+            }
+            if (results.savingsRate < 15) {
+                insights.push({ icon: '!', text: 'Focus on increasing income and reducing expenses to boost savings.', color: 'red' });
+            }
+            insights.push({ icon: '→', text: `Your FIRE strategy: <strong>${answers.strategy || 'Not specified'}</strong>`, color: 'blue' });
+            insights.push({ icon: '→', text: `Primary investment approach: <strong>${answers.investments || 'Not specified'}</strong>`, color: 'blue' });
+
+            document.getElementById('mainContent').innerHTML = `
+                <div class="results-container">
+                    <div class="results-icon">
+                        <div style="font-size: 48px; color: white;">📈</div>
+                    </div>
+                    <h1 class="results-title">Your FIRE Assessment</h1>
+                    <p class="results-subtitle">Based on your responses, here's your personalized analysis</p>
+
+                    <div class="result-card">
+                        <h3>Timeline & Goals</h3>
+                        <div class="stats-grid">
+                            <div class="stat-box">
+                                <p class="stat-label">Years to FIRE</p>
+                                <p class="stat-value">${results.yearsToFIRE}</p>
+                            </div>
+                            <div class="stat-box">
+                                <p class="stat-label">Current Savings Rate</p>
+                                <p class="stat-value green">${results.savingsRate}%</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="result-card" style="background: linear-gradient(135deg, #fff7ed 0%, #fed7aa 100%);">
+                        <h3 style="color: #9a3412;">Feasibility Assessment</h3>
+                        <div class="badge ${badgeClass}">${results.feasibility}</div>
+                    </div>
+
+                    <div class="result-card" style="background: linear-gradient(135deg, #faf5ff 0%, #e9d5ff 100%);">
+                        <h3 style="color: #6b21a8;">Key Insights</h3>
+                        <div class="insights-list">
+                            ${insights.map(insight => `
+                                <div class="insight-item">
+                                    <span class="insight-icon" style="color: ${insight.color};">${insight.icon}</span>
+                                    <span>${insight.text}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="result-card" style="background: linear-gradient(135deg, #f0fdf4 0%, #bbf7d0 100%);">
+                        <h3 style="color: #166534;">Next Steps</h3>
+                        <div class="next-steps-list">
+                            <div class="next-step">1. Review and optimize your monthly budget</div>
+                            <div class="next-step">2. Maximize tax-advantaged retirement accounts</div>
+                            <div class="next-step">3. Diversify your investment portfolio</div>
+                            <div class="next-step">4. Track your progress monthly</div>
+                            <div class="next-step">5. Join FIRE communities for support and ideas</div>
+                        </div>
+                    </div>
+
+                    ${answers.motivation ? `
+                        <div class="motivation-box">
+                            <h3>Your Motivation</h3>
+                            <p class="motivation-text">"${answers.motivation}"</p>
+                        </div>
+                    ` : ''}
+
+                    <button class="btn-restart" onclick="restartQuiz()">
+                        Start New Assessment
+                    </button>
+                </div>
+            `;
+            
+            document.getElementById('progressBar').style.width = '100%';
+        }
+
+        function restartQuiz() {
+            currentStep = 0;
+            answers = {};
+            showResults = false;
+            renderQuestion();
+        }
+
+        // Initialize
+        renderQuestion();
+    </script>
+</body>
+</html>
